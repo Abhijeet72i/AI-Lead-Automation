@@ -1,0 +1,152 @@
+{
+  "name": "AI Lead Qualification System",
+  "nodes": [
+    {
+      "parameters": {
+        "functionCode": "return items.map(item => { return { json: { name: item.json.Name || \"John Doe\", email: item.json.Email || \"john@example.com\", company: item.json.Company || \"Example Corp\", website: item.json.Website || \"example.com\" } }; });"
+      },
+      "id": "f89be5fb-534f-459b-907b-13f3a844b059",
+      "name": "Lead Intake Agent",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        256,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        64,
+        0
+      ],
+      "id": "40a9aa5f-cdbe-473b-ba51-fc620ebf0a5a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      industry: \"Technology\",\n      company_description: \"Software company providing digital solutions\",\n      company_size: \"100-500\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "87823390-c6aa-4ae3-b78e-1ace82081753",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      score: \"Hot\",\n      reason: \"Company is in technology sector and medium size\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "9d855af6-3167-4e64-a37a-b40b44c51571",
+      "name": "Qualification Agent1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      email: \"Hi John, we help companies automate workflows using AI. Would love to connect.\",\n      linkedin_message: \"Hi John, let's connect and discuss AI automation.\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        992,
+        0
+      ],
+      "id": "94c99f69-17a1-452e-852e-9e93a3fce696",
+      "name": "Content Agent1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      decision: \"SEND\",\n      feedback: \"Message looks professional and ready to send.\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "f684543a-f759-45a3-8e8a-309bb44f7480",
+      "name": "Supervisor Agent1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Lead Intake Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Lead Intake Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Qualification Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualification Agent1": {
+      "main": [
+        [
+          {
+            "node": "Content Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Agent1": {
+      "main": [
+        [
+          {
+            "node": "Supervisor Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "b649ed25-3594-4d88-a2a6-d32bc46e5594",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "afb75055965658db202c96849e29db288fd901a27d3ef3068d8c62a8e532f7bb"
+  },
+  "id": "t7bmbDTdfXzhUmL3",
+  "tags": []
+}
